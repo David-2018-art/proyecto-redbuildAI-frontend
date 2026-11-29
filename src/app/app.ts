@@ -21,6 +21,10 @@ export class App {
     this.esRutaLogin(this.router.url)
   );
 
+  readonly esLanding = signal(
+    this.esRutaLanding(this.router.url)
+  );
+
   constructor() {
 
     this.router.events
@@ -37,17 +41,33 @@ export class App {
           this.esRutaLogin(evento.urlAfterRedirects)
         );
 
+        this.esLanding.set(
+          this.esRutaLanding(evento.urlAfterRedirects)
+        );
+
       });
+
+  }
+
+  private normalizarRuta(url: string): string {
+
+    return url
+      .split(/[?#;]/)[0]
+      .replace(/\/+$/, '');
 
   }
 
   private esRutaLogin(url: string): boolean {
 
-    const ruta = url
-      .split(/[?#;]/)[0]
-      .replace(/\/+$/, '');
+    const ruta = this.normalizarRuta(url);
 
     return ruta === '/login' || ruta === '/registro';
+
+  }
+
+  private esRutaLanding(url: string): boolean {
+
+    return this.normalizarRuta(url) === '';
 
   }
 

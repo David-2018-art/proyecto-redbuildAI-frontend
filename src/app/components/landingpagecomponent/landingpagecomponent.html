@@ -1,0 +1,379 @@
+<div class="landing">
+
+  <!-- ENCABEZADO -->
+
+  <header class="landing-header">
+
+    <div class="header-content">
+
+      <a routerLink="/" class="marca">
+
+        <div class="marca-icono">
+          <mat-icon>eco</mat-icon>
+        </div>
+
+        <div>
+          <span class="marca-nombre">ReBuild AI</span>
+          <span class="marca-eslogan">
+            Materiales con una nueva oportunidad
+          </span>
+        </div>
+
+      </a>
+
+      <nav class="navegacion" aria-label="Navegación principal">
+
+        <button type="button" (click)="irASeccion('inicio')">
+          Inicio
+        </button>
+
+        <button type="button" (click)="irASeccion('beneficios')">
+          Beneficios
+        </button>
+
+        <button type="button" (click)="irASeccion('funcionamiento')">
+          Cómo funciona
+        </button>
+
+        <button type="button" (click)="irASeccion('nosotros')">
+          Nosotros
+        </button>
+
+      </nav>
+
+      <div class="header-acciones">
+
+        <a routerLink="/login" class="btn-secundario">
+          Iniciar sesión
+        </a>
+
+        <a routerLink="/registro" class="btn-primario">
+          Registrarse
+        </a>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- SECCIÓN PRINCIPAL -->
+
+  <section class="hero seccion" id="inicio">
+
+    <div class="hero-contenido">
+
+      <span class="etiqueta">
+        REUTILIZA · CONECTA · TRANSFORMA
+      </span>
+
+      <h1>
+        Construye un futuro más
+        <span>sostenible.</span>
+      </h1>
+
+      <p>
+        Compra, vende y dona materiales de construcción.
+        Conecta con personas y empresas para transformar
+        los recursos sobrantes en nuevas oportunidades.
+      </p>
+
+      <div class="hero-acciones">
+
+        <a routerLink="/registro" class="btn-primario">
+          Comienza ahora
+          <mat-icon>arrow_forward</mat-icon>
+        </a>
+
+        <button
+          type="button"
+          class="btn-secundario"
+          (click)="irASeccion('beneficios')">
+          Conoce más
+        </button>
+
+      </div>
+
+      <div class="hero-detalles">
+
+        <span>
+          <mat-icon>check_circle</mat-icon>
+          Economía circular
+        </span>
+
+        <span>
+          <mat-icon>check_circle</mat-icon>
+          Innovación tecnológica
+        </span>
+
+      </div>
+
+    </div>
+
+    <!-- ILUSTRACIÓN PRINCIPAL -->
+
+    <div class="hero-visual">
+
+      <div class="visual-etiqueta">
+        <span class="punto-verde"></span>
+        CONSTRUCCIÓN SOSTENIBLE
+      </div>
+
+      <div class="ciclo">
+
+        <div class="ciclo-elemento">
+
+          <div class="ciclo-icono">
+            <mat-icon>inventory_2</mat-icon>
+          </div>
+
+          <span>Materiales</span>
+
+        </div>
+
+        <mat-icon class="flecha-ciclo">
+          arrow_forward
+        </mat-icon>
+
+        <div class="ciclo-elemento">
+
+          <div class="ciclo-icono principal">
+            <mat-icon>recycling</mat-icon>
+          </div>
+
+          <span>Reutilización</span>
+
+        </div>
+
+        <mat-icon class="flecha-ciclo">
+          arrow_forward
+        </mat-icon>
+
+        <div class="ciclo-elemento">
+
+          <div class="ciclo-icono">
+            <mat-icon>apartment</mat-icon>
+          </div>
+
+          <span>Construcción</span>
+
+        </div>
+
+      </div>
+
+      <div class="visual-descripcion">
+
+        <mat-icon>eco</mat-icon>
+
+        <div>
+          <h3>Una segunda vida para cada material</h3>
+          <p>Menos residuos, más oportunidades.</p>
+        </div>
+
+      </div>
+
+      <div class="visual-categorias">
+
+        <span>Madera</span>
+        <span>Metales</span>
+        <span>Cerámicos</span>
+        <span>Otros materiales</span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- BENEFICIOS -->
+
+  <section class="seccion beneficios" id="beneficios">
+
+    <div class="seccion-titulo">
+
+      <span class="etiqueta">NUESTRA PROPUESTA DE VALOR</span>
+
+      <h2>Una nueva forma de construir</h2>
+
+      <p>
+        Conectamos personas, empresas y materiales
+        para impulsar una construcción más responsable.
+      </p>
+
+    </div>
+
+    <div class="tarjetas">
+
+      @for (beneficio of beneficios; track beneficio.titulo) {
+
+        <article class="tarjeta">
+
+          <div class="tarjeta-icono">
+            <mat-icon>{{ beneficio.icono }}</mat-icon>
+          </div>
+
+          <h3>{{ beneficio.titulo }}</h3>
+
+          <p>{{ beneficio.descripcion }}</p>
+
+        </article>
+
+      }
+
+    </div>
+
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+
+  <section class="seccion funcionamiento" id="funcionamiento">
+
+    <div class="seccion-titulo">
+
+      <span class="etiqueta">SIMPLE Y ACCESIBLE</span>
+
+      <h2>¿Cómo funciona?</h2>
+
+      <p>
+        Comienza a reutilizar materiales en tres sencillos pasos.
+      </p>
+
+    </div>
+
+    <div class="tarjetas">
+
+      @for (paso of pasos; track paso.numero) {
+
+        <article class="tarjeta tarjeta-paso">
+
+          <span class="numero-paso">{{ paso.numero }}</span>
+
+          <div class="tarjeta-icono">
+            <mat-icon>{{ paso.icono }}</mat-icon>
+          </div>
+
+          <h3>{{ paso.titulo }}</h3>
+
+          <p>{{ paso.descripcion }}</p>
+
+        </article>
+
+      }
+
+    </div>
+
+  </section>
+
+  <!-- NOSOTROS -->
+
+  <section class="seccion nosotros" id="nosotros">
+
+    <div class="nosotros-visual">
+      <mat-icon>eco</mat-icon>
+      <h3>ReBuild AI</h3>
+      <p>Materiales con una nueva oportunidad</p>
+    </div>
+
+    <div class="nosotros-contenido">
+
+      <span class="etiqueta">SOBRE NOSOTROS</span>
+
+      <h2>Construimos oportunidades</h2>
+
+      <p>
+        ReBuild AI es una plataforma web orientada a promover
+        la reutilización de materiales sobrantes de proyectos
+        de construcción, remodelación y demolición.
+      </p>
+
+      <p>
+        Buscamos conectar a personas y empresas mediante
+        soluciones tecnológicas que faciliten la comercialización,
+        donación y aprovechamiento de estos recursos.
+      </p>
+
+      <div class="valores">
+
+        <span>
+          <mat-icon>eco</mat-icon>
+          Responsabilidad ambiental
+        </span>
+
+        <span>
+          <mat-icon>lightbulb</mat-icon>
+          Innovación
+        </span>
+
+        <span>
+          <mat-icon>groups</mat-icon>
+          Colaboración
+        </span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- LLAMADO A LA ACCIÓN -->
+
+  <section class="seccion">
+
+    <div class="llamado-accion">
+
+      <span class="etiqueta">FORMA PARTE DEL CAMBIO</span>
+
+      <h2>Cada material merece una segunda oportunidad</h2>
+
+      <p>
+        Únete a ReBuild AI y contribuye a transformar
+        el futuro de la construcción.
+      </p>
+
+      <a routerLink="/registro" class="btn-primario">
+        Crear mi cuenta
+        <mat-icon>arrow_forward</mat-icon>
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+
+  <footer class="landing-footer">
+
+    <div class="footer-content">
+
+      <a routerLink="/" class="marca">
+
+        <div class="marca-icono">
+          <mat-icon>eco</mat-icon>
+        </div>
+
+        <div>
+          <span class="marca-nombre">ReBuild AI</span>
+          <span class="marca-eslogan">
+            Materiales con una nueva oportunidad
+          </span>
+        </div>
+
+      </a>
+
+      <p>
+        © 2026 ReBuild AI. Todos los derechos reservados.
+      </p>
+
+      <button
+        type="button"
+        class="volver-inicio"
+        (click)="irASeccion('inicio')">
+        Volver al inicio
+        <mat-icon>arrow_upward</mat-icon>
+      </button>
+
+    </div>
+
+  </footer>
+
+</div>
