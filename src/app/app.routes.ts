@@ -57,7 +57,13 @@ import { Empresacomponent } from './components/empresacomponent/empresacomponent
 import { empresaGuard } from './empresa.guard';
 import { adminGuard } from './admin.guard';
 
+import { Landingpagecomponent } from './components/landingpagecomponent/landingpagecomponent';
+
 export const routes: Routes = [
+  {
+    path: '', component: Landingpagecomponent,
+    pathMatch: 'full',
+  },
   { path: 'login', component: Logincomponent },
   { path: 'registro', component: Registrocomponent },
   {
@@ -82,11 +88,7 @@ export const routes: Routes = [
       { path: 'editar/:id', component: Reupdatecomponent },
     ],
   },
-  {
-  path: '',
-  redirectTo: 'login',
-  pathMatch: 'full',
-},
+  
   {
     path: 'roles',
     component: Rolecomponent,
@@ -176,7 +178,7 @@ export const routes: Routes = [
 },
 
   {
-    path: '**',
-    redirectTo: 'login',
-  },
+  path: '**',
+  redirectTo: '',
+},
 ];
